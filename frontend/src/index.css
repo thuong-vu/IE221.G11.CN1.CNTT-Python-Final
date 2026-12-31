@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Màu và font theo gợi ý Hotel/Hospitality của skill ui-ux-pro-max */
+@theme {
+  --font-sans: "Be Vietnam Pro", "Noto Sans", sans-serif;
+  --color-primary: #1e3a8a;
+  --color-primary-dark: #172554;
+  --color-accent: #a16207;
+  --color-page: #f8fafc;
+  --color-ink: #172554;
+  --color-muted: #475569;
+  --color-soft: #e9eef5;
+  --color-line: #cbd8ea;
+  --color-field: #64748b;
+  --color-danger: #b91c1c;
+}
+
+@layer base {
+  body {
+    @apply bg-page text-ink;
+  }
+  button:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-dark;
+  }
+  .btn-light {
+    @apply border border-line bg-white text-primary hover:bg-soft;
+  }
+  .btn-danger {
+    @apply bg-danger text-white hover:bg-red-800;
+  }
+  .btn-danger-light {
+    @apply text-danger hover:bg-red-50;
+  }
+  .input {
+    @apply block min-h-11 w-full rounded-lg border border-field bg-white px-3 text-base;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
