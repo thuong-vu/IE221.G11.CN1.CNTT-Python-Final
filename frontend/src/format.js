@@ -8,7 +8,8 @@ export const dateTime = (value) =>
   });
 
 // Ngày hôm nay theo giờ Việt Nam, dạng YYYY-MM-DD
-export const today = () => new Date().toISOString().slice(0, 10);
+export const today = () =>
+  new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Ho_Chi_Minh" });
 
 export function addDays(day, count) {
   const result = new Date(day + "T00:00:00Z");
