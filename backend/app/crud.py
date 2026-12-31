@@ -21,6 +21,7 @@ def update(db, model, item_id: int, data: dict):
     item = get_or_404(db, model, item_id)
     for key, value in data.items():
         setattr(item, key, value)
+    db.commit()
     return item
 
 
