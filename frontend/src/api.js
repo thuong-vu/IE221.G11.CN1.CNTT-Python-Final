@@ -12,7 +12,7 @@ export async function api(path, method = "GET", body) {
   } catch {
     throw new Error("Không kết nối được máy chủ, vui lòng thử lại");
   }
-  if (response.status === 401) {
+  if (response.status === 401 && !path.startsWith("/auth/")) {
     window.location.reload(); // hết phiên: tải lại trang để về màn hình đăng nhập
   }
   if (response.status === 204) return null;
