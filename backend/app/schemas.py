@@ -57,3 +57,58 @@ class UserOut(Out):
     status: str
 
 
+# ----- Khách -----
+class CustomerIn(BaseModel):
+    full_name: Name
+    phone: Phone
+    id_number: IdNumber
+    address: Text = ""
+
+
+class CustomerOut(Out):
+    id: int
+    full_name: str
+    phone: str
+    id_number: str
+    address: str
+
+
+# ----- Phòng -----
+class RoomTypeIn(BaseModel):
+    name: Name
+    price: Money
+    capacity: int = Field(ge=1, le=20)
+    description: Text = ""
+
+
+class RoomTypeOut(Out):
+    id: int
+    name: str
+    price: int
+    capacity: int
+    description: str
+
+
+class RoomIn(BaseModel):
+    number: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=10)]
+    floor: int = Field(ge=0, le=100)
+    room_type_id: int
+
+
+class ConditionIn(BaseModel):
+    condition: Literal["ready", "cleaning", "maintenance"]
+
+
+class RoomOut(Out):
+    id: int
+    number: str
+    floor: int
+    condition: str
+    room_type: RoomTypeOut
+
+
+class RoomStatusOut(RoomOut):
+    status: str  # ready | cleaning | maintenance | occupied | reserved
+    guest: str | None
+    booking_id: int | None
+
