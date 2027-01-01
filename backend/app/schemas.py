@@ -112,3 +112,44 @@ class RoomStatusOut(RoomOut):
     guest: str | None
     booking_id: int | None
 
+
+# ----- Đặt phòng, hóa đơn -----
+class BookingIn(BaseModel):
+    customer_id: int
+    room_id: int
+    check_in: date
+    check_out: date
+    guests: int = Field(ge=1)
+    check_in_now: bool = False  # khách vãng lai nhận phòng ngay
+
+
+class CheckOutIn(BaseModel):
+    payment_method: Literal["cash", "transfer", "card"]
+
+
+class BillOut(BaseModel):
+    nights: int
+    total: int
+
+
+class InvoiceInfo(Out, BillOut):
+    id: int
+    payment_method: str
+    paid_at: datetime
+    created_by: UserOut
+
+
+class BookingOut(Out):
+    id: int
+    check_in: date
+    check_out: date
+    guests: int
+    price_per_night: int
+    status: str
+    customer: CustomerOut
+    room: RoomOut
+    invoice: InvoiceInfo | None
+
+
+class InvoiceOut(InvoiceInfo):
+    booking: BookingOut
